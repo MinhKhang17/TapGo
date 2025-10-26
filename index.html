@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TapGo - Dịch vụ thuê xe đạp điện thông minh</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .header {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0f172a; /* Màu xanh navy */
+      text-decoration: none;
+    }
+
+    .logo svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo span {
+      color: #22c55e; /* Màu xanh lá */
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav a {
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav a:hover {
+      color: #10b981;
+    }
+
+    .btn {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+      border: 2px solid #10b981;
+    }
+
+    .btn:hover {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #10b981;
+      border: 2px solid #10b981;
+    }
+
+    .btn-outline:hover {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    /* Mobile menu */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #1e293b;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 1rem;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mobile-nav.show {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 0.75rem;
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    .mobile-nav a:hover {
+      background: #d1fae5;
+      color: #10b981;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #d1fae5 0%, #ffffff 100%);
+      padding: 4rem 1.5rem;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+    }
+
+    .highlight {
+      color: #10b981;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #64748b;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-features {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .hero-image {
+      position: relative;
+      height: 500px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      transform: perspective(1000px) rotateY(-5deg);
+      transition: transform 0.5s ease;
+    }
+
+    .hero-image:hover {
+      transform: perspective(1000px) rotateY(0deg);
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-image:hover .hero-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .hero-image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(16, 185, 129, 0.1) 0%,
+        rgba(5, 150, 105, 0.2) 100%
+      );
+      border-radius: 24px;
+    }
+
+    /* Booking Section */
+    .booking-section {
+      padding: 3rem 1.5rem;
+      background: #ffffff;
+    }
+
+    .booking-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .booking-card {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      border: 1px solid #e2e8f0;
+    }
+
+    .booking-card h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #0f172a;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.875rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    select.form-control {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 3rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    /* Features */
+    .features-section {
+      padding: 4rem 1.5rem;
+      background: #f8fafc;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      border: 1px solid #e2e8f0;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+      border-color: #10b981;
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background: #d1fae5;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .feature-card p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      padding: 4rem 1.5rem;
+      background: #ffffff;
+    }
+
+    .pricing-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .price-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .price-card.featured {
+      border: 2px solid #10b981;
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 992px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .pricing-card.featured {
+        transform: none;
+      }
+      
+      .pricing-card.featured:hover {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Fleet Section */
+    .fleet-section {
+      padding: 4rem 1.5rem;
+      background: #f8fafc;
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .fleet-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      border: 1px solid #e2e8f0;
+    }
+
+    .fleet-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .fleet-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #d1fae5, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .fleet-content {
+      padding: 1.5rem;
+    }
+
+    .fleet-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .fleet-specs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .spec-badge {
+      background: #d1fae5;
+      color: #059669;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .fleet-price {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #10b981;
+      margin: 1rem 0;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 3rem 1.5rem 1rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+    }
+
+    .footer-brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .footer-description {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+    }
+
+    .footer h4 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: modalSlideIn 0.3s ease-out;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .modal-content p {
+      color: #64748b;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .booking-details {
+      background: #f8fafc;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .booking-detail-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .booking-detail-item:last-child {
+      border-bottom: none;
+    }
+
+    .booking-detail-label {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .booking-detail-value {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-image {
+        height: 300px;
+        font-size: 6rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-features {
+        justify-content: center;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-card {
+        padding: 1.5rem;
+      }
+
+      .features-grid, .fleet-grid, .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header h2 {
+        font-size: 1.8rem;
+      }
+
+      .modal-content {
+        padding: 1.5rem;
+      }
+
+      .pricing-card img {
+        height: 200px; /* Giảm chiều cao trên mobile */
+      }
+    }
+
+    .specs-list, .pricing-plans {
+      margin: 1.5rem 0;
+      text-align: left;
+    }
+
+    .specs-list h4, .pricing-plans h4 {
+      color: #10b981;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Bike Info Section */
+    .bike-info-section {
+      padding: 4rem 1.5rem;
+      background: #ffffff;
+    }
+
+    .bike-details-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .bike-main-image {
+      position: sticky;
+      top: 100px;
+    }
+
+    .bike-main-image img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .spec-item {
+      background: #f8fafc;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .spec-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: 4rem 1.5rem;
+      background: #f8fafc;
+    }
+
+    .gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item.main {
+      grid-column: span 3;
+    }
+
+    .gallery-item.main img {
+      height: 500px;
+    }
+
+    @media (max-width: 768px) {
+      .bike-details-container,
+      .gallery-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .gallery-item.main {
+        grid-column: span 1;
+      }
+      
+      .gallery-item img,
+      .gallery-item.main img {
+        height: 250px;
+      }
+      
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a class="logo" onclick="scrollToTop()">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#10b981">
+          <path d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm5.8-10l2.4-2.4.8.8c1.3 1.3 3 2.1 5.1 2.1V9c-1.5 0-2.7-.6-3.6-1.5l-1.9-1.9c-.5-.4-1-.6-1.6-.6s-1.1.2-1.4.6L7.8 8.4c-.4.4-.6.9-.6 1.4 0 .6.2 1.1.6 1.4L11 14v5h2v-6.2l-2.2-2.3zM19 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/>
+        </svg>
+        TapGo
+      </a>
+      <nav class="nav">
+        <a onclick="scrollToTop()">Trang chủ</a>
+        <a onclick="scrollToSection('pricing')">Bảng giá</a>
+        <a onclick="scrollToSection('booking')">Đặt xe</a>
+        <a onclick="scrollToSection('features')">Tính năng</a>
+      </nav>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      <a onclick="scrollToTop(); toggleMobileMenu()">Trang chủ</a>
+      <a onclick="scrollToSection('pricing'); toggleMobileMenu()">Bảng giá</a>
+      <a onclick="scrollToSection('booking'); toggleMobileMenu()">Đặt xe</a>
+      <a onclick="scrollToSection('features'); toggleMobileMenu()">Tính năng</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1>
+          Di chuyển thông minh,<br>
+          <span class="highlight">tiết kiệm</span> và <span class="highlight">xanh</span>
+        </h1>
+        <p>
+          Dịch vụ thuê xe đạp điện trợ lực chuyên biệt cho sinh viên. Mở khóa bằng app, GPS & IoT an toàn, hỗ trợ 24/7 trong khuôn viên trường.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn" onclick="scrollToSection('booking')">Đặt xe ngay</a>
+          <a class="btn btn-outline" onclick="scrollToSection('pricing')">Xem bảng giá</a>
+        </div>
+        <div class="hero-features">
+          <div class="hero-feature">
+            <span>🛡️</span> Bảo hiểm cơ bản
+          </div>
+          <div class="hero-feature">
+            <span>🍃</span> Thân thiện môi trường
+          </div>
+          <div class="hero-feature">
+            <span>🎓</span> Ưu đãi sinh viên
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-image-wrapper">
+          <img src="z20.jpg" alt="Xe đạp điện TapGo" loading="lazy">
+          <div class="hero-image-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking-section">
+    <div class="booking-container">
+      <div class="booking-card">
+        <h2>Đặt xe của bạn</h2>
+        <form id="bookingForm" onsubmit="handleBooking(event)">
+          <div class="form-group">
+            <label for="pickupLocation">Điểm nhận xe *</label>
+            <select id="pickupLocation" class="form-control" required>
+              <option value="">Chọn điểm nhận xe</option>
+              <option value="Cổng A - ĐH Kinh Tế">Cổng A - ĐH Kinh Tế</option>
+              <option value="Thư viện trung tâm">Thư viện trung tâm</option>
+              <option value="Ký túc xá khu A">Ký túc xá khu A</option>
+              <option value="Cổng B - ĐH Bách Khoa">Cổng B - ĐH Bách Khoa</option>
+              <option value="Ký túc xá khu B">Ký túc xá khu B</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pickupDate">Ngày nhận *</label>
+              <input type="date" id="pickupDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="pickupTime">Giờ nhận *</label>
+              <input type="time" id="pickupTime" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="returnDate">Ngày trả *</label>
+              <input type="date" id="returnDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="returnTime">Giờ trả *</label>
+              <input type="time" id="returnTime" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bikeType">Loại xe *</label>
+            <select id="bikeType" class="form-control" required>
+              <option value="">Chọn loại xe</option>
+              <option value="Campus Lite 250W - 29.000đ/giờ">Campus Lite 250W - 29.000đ/giờ</option>
+              <option value="City Assist 350W - 35.000đ/giờ">City Assist 350W - 35.000đ/giờ</option>
+              <option value="Tour Pro 500W - 45.000đ/giờ">Tour Pro 500W - 45.000đ/giờ</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">Họ và tên *</label>
+            <input type="text" id="customerName" class="form-control" placeholder="Nguyễn Văn A" required>
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Số điện thoại *</label>
+            <input type="tel" id="customerPhone" class="form-control" placeholder="09xx xxx xxx" required>
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Email</label>
+            <input type="email" id="customerEmail" class="form-control" placeholder="email@sv.edu.vn">
+          </div>
+
+          <button type="submit" class="btn btn-submit">Xác nhận đặt xe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features-section">
+    <div class="section-header">
+      <h2>Tính năng nổi bật</h2>
+      <p>Thiết kế riêng cho nhu cầu di chuyển trong khuôn viên – nhanh, an toàn và tiết kiệm</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>An toàn & Bảo hiểm</h3>
+        <p>Phanh đĩa tốt, đèn LED sáng, phản quang đầy đủ. Gói bảo hiểm trách nhiệm cơ bản kèm theo.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Ứng dụng thông minh</h3>
+        <p>Mở khóa QR code, theo dõi hành trình real-time, hỗ trợ 24/7 ngay trên app.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔋</div>
+        <h3>Pin bền bỉ</h3>
+        <p>Quãng đường 40–70 km/lần sạc. Hệ thống BMS theo dõi sức khỏe pin liên tục.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Điểm trả tiện lợi</h3>
+        <p>Trả xe ở cổng khoa, ký túc xá hoặc điểm đối tác trong khuôn viên.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Linh hoạt thời gian</h3>
+        <p>Thuê theo giờ, ngày hoặc học kỳ – phù hợp với thời khóa biểu sinh viên.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Khóa IoT + GPS</h3>
+        <p>Chống trộm, định vị thời gian thực, ghi log sự kiện an toàn.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thông tin xe -->
+  <section id="bike-info" class="bike-info-section">
+    <div class="section-header">
+      <h2>Xe Đạp Điện Xiaomi Himo Z20</h2>
+      <p>Giải pháp di chuyển thông minh từ Xiaomi</p>
+    </div>
+    <div class="bike-details-container">
+      <div class="bike-main-image">
+        <img src="z20(1).jpg" alt="Xiaomi Himo Z20" loading="lazy">
+      </div>
+      <div class="bike-specs">
+        <h3>Thông số kỹ thuật</h3>
+        <div class="specs-grid">
+          <div class="spec-item">
+            <span class="spec-icon">🚲</span>
+            <h4>Khung xe</h4>
+            <p>Hợp kim nhôm 6061 siêu nhẹ, siêu bền</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">⚡</span>
+            <h4>Động cơ</h4>
+            <p>36V-250W mạnh mẽ</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">🔋</span>
+            <h4>Pin</h4>
+            <p>Lithium 18.650mAh, 30km/lần sạc</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">⚙️</span>
+            <h4>Vận hành</h4>
+            <p>Tốc độ tối đa 25km/h</p>
+          </div>
+        </div>
+        <div class="full-specs">
+          <h4>Chi tiết thông số</h4>
+          <ul>
+            <li>✔ Gấp gọn bỏ cốp oto dễ dàng</li>
+            <li>✔ Càng hợp kim nhôm không mối hàn</li>
+            <li>✔ Chế độ trợ lực đạt 80km/lần sạc</li>
+            <li>✔ Sạc đầy trong 6 giờ</li>
+            <li>✔ Tích hợp đèn LED và còi điều khiển</li>
+            <li>✔ Săm lốp CST 16inch</li>
+            <li>✔ Trọng lượng: 21 kg</li>
+            <li>✔ Phù hợp chiều cao: 1m45 – 1m85</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hình ảnh chi tiết -->
+  <section id="bike-gallery" class="gallery-section">
+    <div class="section-header">
+      <h2>Hình ảnh chi tiết</h2>
+      <p>Khám phá thiết kế đột phá của Xiaomi Himo Z20</p>
+    </div>
+    <div class="gallery-container">
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="z20(2).jpg" alt="Chi tiết 1">
+        </div>
+        <div class="gallery-item">
+          <img src="z20.jpg" alt="Chi tiết 2">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="section-header">
+      <h2>Bảng giá thuê xe</h2>
+      <p>Lựa chọn gói phù hợp với nhu cầu của bạn</p>
+    </div>
+    <div class="pricing-container">
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-header">
+            <h3>Gói theo lượt</h3>
+            <div class="price">20.000đ</div>
+            <div class="duration">45 phút</div>
+          </div>
+          <ul class="price-features">
+            <li>Linh hoạt thời gian</li>
+            <li>Không cần đặt cọc</li>
+            <li>Phù hợp di chuyển ngắn</li>
+          </ul>
+          <button class="btn" onclick="scrollToSection('booking')">Đặt ngay</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-badge">Phổ biến</div>
+          <div class="price-header">
+            <h3>Gói theo ngày</h3>
+            <div class="price">60.000đ</div>
+            <div class="duration">420 phút/ngày</div>
+          </div>
+          <ul class="price-features">
+            <li>Thoải mái di chuyển cả ngày</li>
+            <li>Ưu tiên đặt xe</li>
+            <li>Hỗ trợ kỹ thuật 24/7</li>
+          </ul>
+          <button class="btn" onclick="scrollToSection('booking')">Đặt ngay</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-header">
+            <h3>Gói tháng</h3>
+            <div class="price">600.000đ</div>
+            <div class="duration">300 phút/ngày</div>
+          </div>
+          <ul class="price-features">
+            <li>Tiết kiệm hơn 50%</li>
+            <li>Ưu tiên cao cấp</li>
+            <li>Bảo hiểm toàn diện</li>
+          </ul>
+          <button class="btn" onclick="scrollToSection('booking')">Đặt ngay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm5.8-10l2.4-2.4.8.8c1.3 1.3 3 2.1 5.1 2.1V9c-1.5 0-2.7-.6-3.6-1.5l-1.9-1.9c-.5-.4-1-.6-1.6-.6s-1.1.2-1.4.6L7.8 8.4c-.4.4-.6.9-.6 1.4 0 .6.2 1.1.6 1.4L11 14v5h2v-6.2l-2.2-2.3zM19 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/>
+        </svg>
+        TapGo
+      </div>
+      <div class="footer-description">
+        Dịch vụ cho thuê xe đạp điện thông minh, tiết kiệm và thân thiện với môi trường.
+      </div>
+      <div>
+        <h4>Liên kết nhanh</h4>
+        <ul class="footer-links">
+          <li><a onclick="scrollToTop()">Trang chủ</a></li>
+          <li><a onclick="scrollToSection('pricing')">Bảng giá</a></li>
+          <li><a onclick="scrollToSection('booking')">Đặt xe</a></li>
+          <li><a onclick="scrollToSection('features')">Tính năng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <p>
+          Email: <a href="mailto:contact@uniride.vn" style="color: #10b981;">contact@uniride.vn</a><br>
+          Điện thoại: <a href="tel:+84123456789" style="color: #10b981;">+84 123 456 789</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2023 TapGo. Bảo lưu mọi quyền.
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <div class="modal-icon">✅</div>
+      <h3>Đặt xe thành công!</h3>
+      <p>Cảm ơn bạn đã đặt xe. Chúng tôi sẽ liên hệ xác nhận trong giây lát.</p>
+      <div class="booking-details" id="bookingDetailsModal">
+        <!-- Booking details will be populated by JavaScript -->
+      </div>
+      <button class="btn" onclick="closeModal()">Đóng</button>
+    </div>
+  </div>
+
+  <script>
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        window.scrollTo({ top: section.offsetTop - 70, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu() {
+      const mobileNav = document.getElementById('mobileNav');
+      mobileNav.classList.toggle('show');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('show');
+      // Reset form or other actions if needed
+    }
+
+    function handleBooking(event) {
+      event.preventDefault();
+      
+      // Lấy giá trị trực tiếp từ các trường input
+      const pickupLocation = document.getElementById('pickupLocation').value;
+      const pickupDate = document.getElementById('pickupDate').value;
+      const pickupTime = document.getElementById('pickupTime').value;
+      const returnDate = document.getElementById('returnDate').value; 
+      const returnTime = document.getElementById('returnTime').value;
+      const bikeType = document.getElementById('bikeType').value;
+      const customerName = document.getElementById('customerName').value;
+      const customerPhone = document.getElementById('customerPhone').value;
+      const customerEmail = document.getElementById('customerEmail').value;
+
+      // Tạo nội dung chi tiết đặt xe
+      const bookingDetails = `
+        <div class="booking-detail-item">
+          <span class="booking-detail-label">Điểm nhận:</span>
+          <span class="booking-detail-value">${pickupLocation}</span>
+        </div>
+        <div class="booking-detail-item">
+          <span class="booking-detail-label">Ngày giờ nhận:</span>
+          <span class="booking-detail-value">${pickupDate} ${pickupTime}</span>
+        </div>
+        <div class="booking-detail-item">
+          <span class="booking-detail-label">Ngày giờ trả:</span>
+          <span class="booking-detail-value">${returnDate} ${returnTime}</span>
+        </div>
+        <div class="booking-detail-item">
+          <span class="booking-detail-label">Loại xe:</span>
+          <span class="booking-detail-value">${bikeType}</span>
+        </div>
+        <div class="booking-detail-item">
+          <span class="booking-detail-label">Họ tên:</span>
+          <span class="booking-detail-value">${customerName}</span>
+        </div>
+        <div class="booking-detail-item">
+          <span class="booking-detail-label">Số điện thoại:</span>
+          <span class="booking-detail-value">${customerPhone}</span>
+        </div>
+        <div class="booking-detail-item">
+          <span class="booking-detail-label">Email:</span>
+          <span class="booking-detail-value">${customerEmail}</span>
+        </div>
+      `;
+
+      // Hiển thị chi tiết trong modal
+      document.getElementById('bookingDetailsModal').innerHTML = bookingDetails;
+
+      // Hiển thị modal
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('show');
+
+      // Reset form
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
